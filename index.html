@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trattoria Nonna Rosa — kuchnia włoska, pizza i makarony</title>
+<meta name="description" content="Trattoria Nonna Rosa — prawdziwa kuchnia włoska: pizza z pieca, świeży makaron, tiramisù i espresso. Sprawdź menu i cennik.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --cream:#f6efe1; --paper:#fbf7ee; --ink:#2a1c13; --muted:#6d5a4a;
+  --red:#b3261e; --red-d:#8e1c16; --green:#1f6b3a; --gold:#c39a4c; --gold-l:#e4c587;
+  --espresso:#1f140e; --line:rgba(195,154,76,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'EB Garamond',Georgia,serif; font-size:1.14rem; line-height:1.6; color:var(--ink);
+  background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img{max-width:100%}
+a{color:inherit}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.tricolore{height:6px;background:linear-gradient(90deg,var(--green) 0 33.33%,#fffdf6 33.33% 66.66%,var(--red) 66.66%)}
+
+/* ---------- NAV ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(28,18,12,.93);backdrop-filter:blur(8px);color:var(--cream);border-bottom:1px solid rgba(195,154,76,.25)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.logo .script{font-family:'Great Vibes',cursive;font-size:2.15rem;color:var(--gold-l)}
+.logo small{font-family:'Playfair Display',serif;font-size:.62rem;letter-spacing:.32em;color:#d9c9ad;margin-top:2px}
+.nav ul{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav ul a{text-decoration:none;font-size:1.05rem;letter-spacing:.04em;position:relative;padding:.3rem 0}
+.nav ul a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .3s}
+.nav ul a:not(.btn):hover::after{transform:scaleX(1)}
+.burger{display:none;background:none;border:0;color:var(--cream);font-size:1.8rem;cursor:pointer}
+
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:'Playfair Display',serif;font-weight:600;font-size:.98rem;letter-spacing:.03em;text-decoration:none;
+  padding:.8rem 1.6rem;border-radius:999px;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 8px 22px rgba(179,38,30,.35)}
+.btn-red:hover{background:var(--red-d)}
+.btn-ghost{border-color:var(--gold);color:var(--gold-l)}
+.btn-ghost:hover{background:var(--gold);color:var(--espresso)}
+.nav .btn{padding:.55rem 1.2rem}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;overflow:hidden;color:var(--cream);
+  background:radial-gradient(circle at 72% 52%,rgba(214,128,52,.38),transparent 52%),
+             radial-gradient(circle at 10% 100%,rgba(31,107,58,.35),transparent 45%),
+             linear-gradient(160deg,#2c1b12,#170e09)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.07;
+  background:repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 14px)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:2rem;padding:4.5rem 0 5rem}
+.hello{font-family:'Great Vibes',cursive;font-size:2.6rem;color:var(--gold-l);line-height:1}
+.hero h1{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(2.6rem,5.4vw,4.4rem);line-height:1.05;margin:.6rem 0 1.2rem}
+.hero h1 em{color:var(--gold-l);font-style:italic;font-weight:600}
+.hero p.lead{font-size:1.3rem;color:#e7dccb;max-width:34rem}
+.hero .cta{display:flex;flex-wrap:wrap;gap:1rem;margin:2rem 0 2.4rem}
+.badges{display:flex;flex-wrap:wrap;gap:.7rem}
+.badges span{font-size:.95rem;padding:.35rem .9rem;border:1px solid rgba(228,197,135,.4);border-radius:999px;color:#eadfca;background:rgba(255,255,255,.04)}
+.stage{position:relative;height:clamp(340px,46vw,560px);touch-action:pan-y;cursor:grab}
+.stage:active{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.hero .stage::before{content:"";position:absolute;left:50%;top:56%;width:78%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,214,150,.22),transparent 65%)}
+.hint{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:.9rem;font-style:italic;color:#cdbb9d;white-space:nowrap;pointer-events:none}
+.price-badge{position:absolute;right:6%;top:12%;width:118px;height:118px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;
+  font-family:'Playfair Display',serif;transform:rotate(10deg);box-shadow:0 10px 30px rgba(0,0,0,.35);border:3px dashed rgba(255,255,255,.55);pointer-events:none}
+.price-badge b{display:block;font-size:1.9rem;line-height:1}
+.price-badge small{font-size:.75rem;letter-spacing:.08em}
+.no3d::after{content:attr(data-emoji);position:absolute;inset:0;display:grid;place-items:center;font-size:7rem}
+
+/* ---------- SECTIONS ---------- */
+section{padding:6rem 0}
+.head{text-align:center;margin-bottom:3.2rem}
+.head .eyebrow{font-family:'Great Vibes',cursive;font-size:2.3rem;color:var(--red);line-height:1}
+.head h2{font-family:'Playfair Display',serif;font-size:clamp(2.1rem,4vw,3rem);line-height:1.15;margin-top:.3rem}
+.head p{color:var(--muted);max-width:40rem;margin:.8rem auto 0;font-size:1.2rem}
+.orn{display:flex;align-items:center;justify-content:center;gap:.8rem;color:var(--gold);margin-top:.9rem}
+.orn::before,.orn::after{content:"";width:60px;height:1px;background:var(--gold)}
+
+/* specialties */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 14px 40px rgba(80,50,20,.1);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(80,50,20,.18)}
+.card .stage{height:290px;background:radial-gradient(circle at 50% 62%,#fffaf0 0,#f1e5cc 70%)}
+.card .stage .hint{color:#9b8668;font-size:.85rem}
+.card-body{padding:1.5rem 1.7rem 1.8rem}
+.card-body .row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.card h3{font-family:'Playfair Display',serif;font-size:1.45rem}
+.pill{font-family:'Playfair Display',serif;font-weight:700;color:#fff;background:var(--red);padding:.2rem .8rem;border-radius:999px;white-space:nowrap;font-size:1rem}
+.card p{color:var(--muted);margin-top:.5rem}
+.card .it{font-style:italic;color:var(--green)}
+
+/* menu */
+#menu{background:linear-gradient(#efe4cd,#f4ebd9)}
+.pranzo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;background:var(--green);color:#f3ecdc;border-radius:18px;padding:1.3rem 1.8rem;margin:0 auto 2.4rem;max-width:980px;box-shadow:0 10px 30px rgba(31,107,58,.25)}
+.pranzo strong{font-family:'Playfair Display',serif;font-size:1.35rem;color:#fff}
+.pranzo .big{font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:var(--gold-l)}
+.menu-card{position:relative;max-width:980px;margin:0 auto;background:var(--paper);border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-10px;border-radius:6px;padding:3rem clamp(1.2rem,4vw,3.4rem) 2.6rem;box-shadow:0 20px 60px rgba(80,50,20,.15)}
+.menu-card::before,.menu-card::after{content:"❦";position:absolute;color:var(--gold);font-size:1.6rem;background:var(--paper);padding:0 .5rem;left:50%;transform:translateX(-50%)}
+.menu-card::before{top:-1.05rem}
+.menu-card::after{bottom:-1.05rem;transform:translateX(-50%) rotate(180deg)}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin-bottom:2rem;border-bottom:1px solid var(--line);padding-bottom:1rem}
+.tab{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;background:none;border:0;padding:.55rem 1.1rem;border-radius:999px;cursor:pointer;color:var(--muted);transition:.25s}
+.tab:hover{color:var(--red)}
+.tab.active{background:var(--red);color:#fff}
+.panel{display:none;animation:fade .45s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel-title{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.panel-title h3{font-family:'Playfair Display',serif;font-size:1.8rem;font-style:italic;color:var(--red)}
+.panel-title span{color:var(--muted);font-style:italic}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 3rem}
+.item-head{display:flex;align-items:baseline;gap:.6rem}
+.item h4{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{flex:1;border-bottom:2px dotted rgba(109,90,74,.45);transform:translateY(-4px);min-width:20px}
+.price{font-family:'Playfair Display',serif;font-weight:700;color:var(--red);white-space:nowrap}
+.price .sep{color:var(--gold);margin:0 .25rem}
+.item p{color:var(--muted);font-size:1.02rem;line-height:1.4;margin-top:.15rem}
+.tag{display:inline-block;font-family:'Playfair Display',serif;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.05rem .45rem;border-radius:4px;margin-left:.35rem;vertical-align:middle}
+.tag.v{background:#e1efe3;color:var(--green)}
+.tag.h{background:#f8dcd8;color:var(--red)}
+.tag.n{background:#f5e6c4;color:#8a6418}
+.menu-note{text-align:center;color:var(--muted);font-style:italic;font-size:.98rem;margin-top:2.2rem}
+
+/* gingham band */
+.gingham{padding:5rem 0;background:
+  repeating-linear-gradient(0deg,rgba(179,38,30,.82) 0 26px,transparent 26px 52px),
+  repeating-linear-gradient(90deg,rgba(179,38,30,.82) 0 26px,transparent 26px 52px),#fbf5ea}
+.quote{max-width:720px;margin:0 auto;background:var(--paper);border-radius:14px;padding:2.6rem 2rem;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25);border:1px solid var(--line)}
+.quote blockquote{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.25}
+.quote cite{display:block;margin-top:.8rem;color:var(--muted);font-style:italic}
+
+/* about */
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:center}
+.about .text p{margin-bottom:1rem;font-size:1.2rem}
+.about .text .sign{font-family:'Great Vibes',cursive;font-size:2.4rem;color:var(--red)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:1.6rem;text-align:center}
+.stat b{display:block;font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--green);line-height:1.1}
+.stat span{color:var(--muted)}
+.stat:nth-child(2) b,.stat:nth-child(3) b{color:var(--red)}
+
+/* contact */
+#kontakt{background:var(--espresso);color:var(--cream)}
+#kontakt .head h2{color:#fff}
+#kontakt .head p{color:#cdbfa8}
+.contact{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:2rem}
+.box{background:rgba(255,255,255,.04);border:1px solid rgba(195,154,76,.3);border-radius:18px;padding:1.8rem}
+.box h3{font-family:'Playfair Display',serif;color:var(--gold-l);font-size:1.4rem;margin-bottom:1rem}
+.box p{margin-bottom:.6rem;color:#e6dccb}
+.box a{color:#fff}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:.45rem 0;border-bottom:1px dashed rgba(195,154,76,.25);color:#e6dccb}
+.hours td:last-child{text-align:right;font-family:'Playfair Display',serif;color:#fff}
+form{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+form .full{grid-column:1/-1}
+label{font-size:.9rem;color:#cdbfa8;display:block;margin-bottom:.2rem}
+input,select{width:100%;padding:.7rem .9rem;border-radius:10px;border:1px solid rgba(195,154,76,.35);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:1rem}
+input:focus,select:focus{outline:2px solid var(--gold);border-color:transparent}
+select option{color:#222}
+.form-msg{grid-column:1/-1;color:var(--gold-l);font-style:italic;min-height:1.4em}
+
+footer{background:#140c08;color:#a8977d;text-align:center;padding:2.4rem 0 2rem;font-size:.98rem}
+footer .script{font-family:'Great Vibes',cursive;font-size:2.2rem;color:var(--gold-l)}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;padding-top:3rem;text-align:center}
+  .hero p.lead{margin:0 auto}
+  .hero .cta,.badges{justify-content:center}
+  .cards{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+  .about{grid-template-columns:1fr;gap:2.5rem}
+  .contact{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .nav ul{position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:0;background:rgba(28,18,12,.98);max-height:0;overflow:hidden;transition:max-height .35s}
+  .nav ul.open{max-height:360px}
+  .nav ul li{width:100%;text-align:center;padding:.7rem 0;border-top:1px solid rgba(195,154,76,.15)}
+  .burger{display:block}
+  .items{grid-template-columns:1fr}
+  .item h4{white-space:normal}
+  section{padding:4.5rem 0}
+  .price-badge{width:92px;height:92px;right:2%}
+  .price-badge b{font-size:1.45rem}
+  form{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="tricolore"></div>
+<header>
+  <nav class="wrap nav">
+    <a href="#" class="logo"><span class="script">Nonna Rosa</span><small>TRATTORIA · PIZZERIA</small></a>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('navlist').classList.toggle('open')">☰</button>
+    <ul id="navlist">
+      <li><a href="#specjaly">Specjały</a></li>
+      <li><a href="#menu">Menu i cennik</a></li>
+      <li><a href="#o-nas">O nas</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+      <li><a href="#rezerwacja" class="btn btn-red">Zarezerwuj stolik</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <div class="hello">Benvenuti a tavola!</div>
+      <h1>Smak prawdziwej <em>Italii</em> na Twoim talerzu</h1>
+      <p class="lead">Pizza neapolitańska z pieca opalanego drewnem, makaron robiony codziennie rano i desery według przepisów babci Rosy.</p>
+      <div class="cta">
+        <a href="#menu" class="btn btn-red">Zobacz menu i ceny</a>
+        <a href="#rezerwacja" class="btn btn-ghost">Zarezerwuj stolik</a>
+      </div>
+      <div class="badges">
+        <span>🔥 Piec opalany drewnem</span>
+        <span>🍝 Świeży makaron</span>
+        <span>🇮🇹 Składniki z Włoch</span>
+      </div>
+    </div>
+    <div class="stage reveal" id="hero-stage" data-model="pizza" data-emoji="🍕">
+      <div class="price-badge"><div><small>MARGHERITA</small><b>32 zł</b><small>Ø 32 cm</small></div></div>
+      <div class="hint">↻ przeciągnij, aby obrócić pizzę</div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALTIES -->
+<section id="specjaly">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Le specialità</div>
+      <h2>Nasze specjały w 3D</h2>
+      <div class="orn">✦</div>
+      <p>Obróć danie i obejrzyj je z każdej strony, zanim zamówisz.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="stage" data-model="spaghetti" data-emoji="🍝"><div class="hint">↻ przeciągnij</div></div>
+        <div class="card-body">
+          <div class="row"><h3>Spaghetti alla Bolognese</h3><span class="pill">42 zł</span></div>
+          <p><span class="it">Il classico.</span> Ragù wołowe gotowane 6 godzin, klopsiki della nonna, parmezan i świeża bazylia.</p>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="stage" data-model="tiramisu" data-emoji="🍰"><div class="hint">↻ przeciągnij</div></div>
+        <div class="card-body">
+          <div class="row"><h3>Tiramisù della Nonna</h3><span class="pill">24 zł</span></div>
+          <p><span class="it">Il dolce.</span> Biszkopty savoiardi nasączone espresso, krem z mascarpone, gorzkie kakao.</p>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="stage" data-model="espresso" data-emoji="☕"><div class="hint">↻ przeciągnij</div></div>
+        <div class="card-body">
+          <div class="row"><h3>Espresso &amp; Cantuccini</h3><span class="pill">14 zł</span></div>
+          <p><span class="it">Il finale.</span> Mocne espresso z gęstą cremą i chrupiące migdałowe cantuccini z Toskanii.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MENU / PRICES -->
+<section id="menu">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Il Menù</div>
+      <h2>Menu i cennik</h2>
+      <div class="orn">✦</div>
+    </div>
+
+    <div class="pranzo reveal">
+      <div><strong>Pranzo del giorno</strong><br>Pon.–Pt. 12:00–16:00 · zupa dnia + makaron dnia + lemoniada</div>
+      <div class="big">39 zł</div>
+    </div>
+
+    <div class="menu-card reveal">
+      <div class="tabs" id="tabs"></div>
+      <div id="panels"></div>
+      <p class="menu-note">Ceny zawierają VAT. Informacje o alergenach udzieli obsługa. Pizza dostępna również bez glutenu (+8 zł).</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="gingham">
+  <div class="wrap">
+    <div class="quote reveal">
+      <blockquote>„A tavola non si invecchia.”</blockquote>
+      <cite>— Przy stole się nie starzeje. Włoskie przysłowie</cite>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="o-nas">
+  <div class="wrap about">
+    <div class="text reveal">
+      <div class="head" style="text-align:left;margin-bottom:1.5rem">
+        <div class="eyebrow">La nostra storia</div>
+        <h2>Kuchnia jak u włoskiej babci</h2>
+      </div>
+      <p>Trattoria Nonna Rosa to miejsce, w którym czas płynie wolniej. Ciasto na pizzę dojrzewa u nas 48 godzin, sos robimy z pomidorów San Marzano, a makaron wałkujemy codziennie rano.</p>
+      <p>Wierzymy, że najlepsze jedzenie powstaje z prostych składników, cierpliwości i odrobiny serca. Usiądź, nalej sobie wina i poczuj się jak w domu.</p>
+      <div class="sign">Rosa &amp; famiglia</div>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b>48 h</b><span>dojrzewania ciasta</span></div>
+      <div class="stat"><b>450°C</b><span>w piecu opalanym drewnem</span></div>
+      <div class="stat"><b>90 s</b><span>tyle piecze się pizza</span></div>
+      <div class="stat"><b>100%</b><span>świeżego makaronu</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontakt">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Vieni a trovarci</div>
+      <h2>Odwiedź nas</h2>
+      <p>Zapraszamy na lunch, kolację i wieczór przy winie.</p>
+    </div>
+    <div class="contact">
+      <div class="box reveal">
+        <h3>Adres i kontakt</h3>
+        <p>📍 ul. Przykładowa 12<br>00-000 Twoje Miasto</p>
+        <p>📞 <a href="tel:+48000000000">+48 000 000 000</a></p>
+        <p>✉️ <a href="mailto:ciao@nonnarosa.pl">ciao@nonnarosa.pl</a></p>
+        <p style="margin-top:1.2rem"><a class="btn btn-ghost" href="https://www.google.com/maps" target="_blank" rel="noopener">Pokaż na mapie</a></p>
+      </div>
+      <div class="box reveal">
+        <h3>Godziny otwarcia</h3>
+        <table class="hours">
+          <tr><td>Poniedziałek – Czwartek</td><td>12:00 – 22:00</td></tr>
+          <tr><td>Piątek – Sobota</td><td>12:00 – 23:00</td></tr>
+          <tr><td>Niedziela</td><td>13:00 – 21:00</td></tr>
+        </table>
+        <p style="margin-top:1rem;font-style:italic">Kuchnia przyjmuje zamówienia do 30 minut przed zamknięciem.</p>
+      </div>
+      <div class="box reveal" id="rezerwacja">
+        <h3>Rezerwacja stolika</h3>
+        <form id="resForm">
+          <div class="full"><label for="f-name">Imię i nazwisko</label><input id="f-name" required placeholder="np. Anna Kowalska"></div>
+          <div><label for="f-tel">Telefon</label><input id="f-tel" type="tel" required placeholder="+48 …"></div>
+          <div><label for="f-ppl">Liczba osób</label>
+            <select id="f-ppl"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></div>
+          <div><label for="f-date">Data</label><input id="f-date" type="date" required></div>
+          <div><label for="f-time">Godzina</label><input id="f-time" type="time" required value="19:00"></div>
+          <div class="full"><button class="btn btn-red" type="submit" style="width:100%;justify-content:center">Zarezerwuj</button></div>
+          <div class="form-msg" id="formMsg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="script">Nonna Rosa</div>
+  <p>Trattoria · Pizzeria · Vino</p>
+  <p style="margin-top:.8rem">© <span id="year"></span> Trattoria Nonna Rosa. Grazie e buon appetito!</p>
+</footer>
+<div class="tricolore"></div>
+
+<script>
+/* ================= MENU / CENNIK ================= */
+const MENU = [
+  { id:'antipasti', tab:'Antipasti', title:'Antipasti', sub:'przystawki', items:[
+    ['Bruschetta al pomodoro','Grzanki z pomidorami, czosnkiem, bazylią i oliwą',22,['v']],
+    ['Caprese','Mozzarella di bufala, pomidory, bazylia, oliwa extra vergine',34,['v']],
+    ['Burrata','Kremowa burrata, pomidorki confit, pesto genovese',42,['v']],
+    ['Carpaccio di manzo','Polędwica wołowa, rukola, parmezan, kapary',44,[]],
+    ['Tagliere della casa','Deska włoskich wędlin i serów, oliwki, grissini (dla 2 os.)',59,[]],
+    ['Arancini','Smażone kulki risotto z mozzarellą i ragù (3 szt.)',28,[]]
+  ]},
+  { id:'pizza', tab:'Pizza', title:'Pizze napoletane', sub:'Ø 32 cm / Ø 45 cm', items:[
+    ['Margherita','Sos San Marzano, fior di latte, bazylia',[32,48],['v']],
+    ['Marinara','Sos pomidorowy, czosnek, oregano, oliwa',[28,42],['v']],
+    ['Diavola','Pikantne salami, fior di latte, chili',[39,56],['h']],
+    ['Prosciutto e funghi','Szynka cotto, pieczarki, mozzarella',[38,55],[]],
+    ['Capricciosa','Szynka, pieczarki, karczochy, oliwki',[40,57],[]],
+    ['Quattro formaggi','Mozzarella, gorgonzola, parmezan, pecorino',[41,59],['v']],
+    ['Parma e rucola','Prosciutto crudo, rukola, parmezan',[44,63],[]],
+    ['Tartufo','Krem truflowy, mozzarella, grzyby, rukola',[47,67],['v','n']]
+  ]},
+  { id:'pasta', tab:'Pasta & Risotto', title:'Pasta e risotti', sub:'makaron robimy codziennie', items:[
+    ['Spaghetti alla Bolognese','Ragù wołowe, klopsiki, parmezan, bazylia',42,[]],
+    ['Spaghetti Carbonara','Guanciale, żółtko, pecorino romano, czarny pieprz',42,[]],
+    ['Penne all\'Arrabbiata','Pikantny sos pomidorowy z czosnkiem i chili',34,['v','h']],
+    ['Tagliatelle ai porcini','Borowiki, śmietanka, parmezan, natka',49,['v']],
+    ['Lasagne al forno','Zapiekana z ragù, beszamelem i parmezanem',46,[]],
+    ['Linguine ai frutti di mare','Krewetki, małże, kalmary, białe wino',58,[]],
+    ['Gnocchi al pesto','Domowe kopytka ziemniaczane, pesto, piniole',38,['v']],
+    ['Risotto ai funghi','Arborio, grzyby leśne, masło, parmezan',46,['v']]
+  ]},
+  { id:'dolci', tab:'Dolci', title:'Dolci', sub:'desery', items:[
+    ['Tiramisù della Nonna','Savoiardi, espresso, mascarpone, kakao',24,['n']],
+    ['Panna cotta','Z sosem z owoców leśnych',22,[]],
+    ['Cannoli siciliani','Z ricottą i pistacjami (2 szt.)',26,[]],
+    ['Affogato al caffè','Lody waniliowe zalane gorącym espresso',19,[]],
+    ['Gelato artigianale','Lody rzemieślnicze — 3 gałki do wyboru',21,[]]
+  ]},
+  { id:'bevande', tab:'Bevande', title:'Bevande', sub:'napoje, kawa i wino', items:[
+    ['Espresso','Ristretto lub lungo',9,[]],
+    ['Cappuccino','Espresso, spienione mleko',14,[]],
+    ['Limonata della casa','Domowa lemoniada cytrynowa · 0,4 l',16,[]],
+    ['San Pellegrino','Woda gazowana · 0,5 l',14,[]],
+    ['Vino della casa','Czerwone lub białe · kieliszek 150 ml',19,[]],
+    ['Vino della casa','Karafka 0,5 l',55,[]],
+    ['Aperol Spritz','Aperol, prosecco, soda, pomarańcza',29,[]],
+    ['Peroni','Piwo włoskie · 0,33 l',16,[]],
+    ['Limoncello','Domowy likier cytrynowy · 40 ml',15,[]]
+  ]}
+];
+const TAG = { v:['v','wege'], h:['h','ostre'], n:['n','polecamy'] };
+
+(function buildMenu(){
+  const tabs = document.getElementById('tabs'), panels = document.getElementById('panels');
+  MENU.forEach((cat,i)=>{
+    const b = document.createElement('button');
+    b.className = 'tab' + (i===1?' active':''); b.textContent = cat.tab; b.dataset.t = cat.id;
+    tabs.appendChild(b);
+    const p = document.createElement('div');
+    p.className = 'panel' + (i===1?' active':''); p.id = 'panel-'+cat.id;
+    p.innerHTML = `<div class="panel-title"><h3>${cat.title}</h3><span>${cat.sub}</span></div>
+      <div class="items">${cat.items.map(([n,d,pr,tags])=>{
+        const price = Array.isArray(pr) ? `${pr[0]}<span class="sep">/</span>${pr[1]} zł` : `${pr} zł`;
+        const t = tags.map(k=>`<span class="tag ${TAG[k][0]}">${TAG[k][1]}</span>`).join('');
+        return `<div class="item"><div class="item-head"><h4>${n}</h4><span class="dots"></span><span class="price">${price}</span></div><p>${d}${t}</p></div>`;
+      }).join('')}</div>`;
+    panels.appendChild(p);
+  });
+  tabs.addEventListener('click', e=>{
+    const b = e.target.closest('.tab'); if(!b) return;
+    tabs.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active', x===b));
+    panels.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active', x.id==='panel-'+b.dataset.t));
+  });
+})();
+
+/* ================= UI ================= */
+document.getElementById('year').textContent = new Date().getFullYear();
+document.querySelectorAll('#navlist a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlist').classList.remove('open')));
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const dateIn = document.getElementById('f-date'); dateIn.min = new Date().toISOString().slice(0,10);
+document.getElementById('resForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  // UWAGA: formularz nie wysyła danych na serwer — podłącz np. Formspree lub własny backend.
+  const name = document.getElementById('f-name').value.split(' ')[0];
+  document.getElementById('formMsg').textContent = `Grazie, ${name}! Oddzwonimy, aby potwierdzić rezerwację.`;
+  e.target.reset(); document.getElementById('f-time').value='19:00';
+});
+</script>
+
+<!-- ================= 3D (Three.js) ================= -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  const stages = document.querySelectorAll('[data-model]');
+  const glOK = (()=>{ try{ const c=document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl')||c.getContext('experimental-webgl'))); }catch(e){ return false; } })();
+  if(!window.THREE || !glOK){ stages.forEach(s=>s.classList.add('no3d')); return; }
+
+  const TAU = Math.PI*2, V3 = THREE.Vector3;
+  let seed = 1;
+  const rnd = ()=>{ seed = (seed*16807) % 2147483647; return (seed-1)/2147483646; };
+  const R = (a,b)=> a + rnd()*(b-a);
+  const polar = (r,a,y)=> new V3(r*Math.cos(a), y, -r*Math.sin(a));
+  const mat = (color, rough=.7, extra={}) => new THREE.MeshStandardMaterial(Object.assign({color, roughness:rough, metalness:0}, extra));
+
+  const M = {
+    dough:mat(0xdcab62,.9), crust:mat(0xc98a45,.85), char:mat(0x5a3418,.95), sauce:mat(0xa8231b,.42),
+    mozz:mat(0xfbf3dc,.55), salami:mat(0xa3271c,.5), basil:mat(0x2e7a31,.45), olive:mat(0x1c1916,.3),
+    porcelain:mat(0xfbfaf6,.28,{side:THREE.DoubleSide}), green:mat(0x1f6b3a,.4), red:mat(0xb3261e,.4),
+    pasta:mat(0xe6c06a,.5), pastaCore:mat(0xd6ae55,.75), ragu:mat(0xa02a1a,.38), mince:mat(0x6e2414,.6),
+    meat:mat(0x6b3920,.75), parm:mat(0xf5eed6,.7),
+    sponge:mat(0x93603a,.9), cream:mat(0xf4e8cc,.65), cocoa:mat(0x4a2a17,1), mint:mat(0x3d9a48,.45),
+    bean:mat(0x3a2214,.35), choc:mat(0x2e1a10,.4),
+    crema:mat(0x6e3a18,.3), coffeeRim:mat(0x3e1f0d,.3), biscotto:mat(0xc98f4c,.85), almond:mat(0xf0dcb4,.7), sugar:mat(0xffffff,.85)
+  };
+
+  function bumpify(geo, amp, freq){
+    geo.computeVertexNormals();
+    const p = geo.attributes.position, n = geo.attributes.normal, v = new V3();
+    for(let i=0;i<p.count;i++){
+      v.fromBufferAttribute(p,i);
+      const d = Math.sin(v.x*freq+1.3)*Math.sin(v.y*freq*1.27+.7)*Math.sin(v.z*freq*.93+2.1)*amp;
+      p.setXYZ(i, v.x+n.getX(i)*d, v.y+n.getY(i)*d, v.z+n.getZ(i)*d);
+    }
+    geo.computeVertexNormals(); return geo;
+  }
+  function sector(r, a0, a1, depth, bevel){
+    const s = new THREE.Shape();
+    s.moveTo(0,0); s.lineTo(r*Math.cos(a0), r*Math.sin(a0)); s.absarc(0,0,r,a0,a1,false); s.lineTo(0,0);
+    const g = new THREE.ExtrudeGeometry(s,{depth, bevelEnabled:bevel>0, bevelThickness:bevel, bevelSize:bevel, bevelSegments:3, curveSegments:72});
+    g.rotateX(-Math.PI/2); return g;
+  }
+  function roundBox(w,d,h,rad){
+    const s = new THREE.Shape(), x=-w/2, y=-d/2;
+    s.moveTo(x+rad,y); s.lineTo(x+w-rad,y); s.quadraticCurveTo(x+w,y,x+w,y+rad); s.lineTo(x+w,y+d-rad);
+    s.quadraticCurveTo(x+w,y+d,x+w-rad,y+d); s.lineTo(x+rad,y+d); s.quadraticCurveTo(x,y+d,x,y+d-rad);
+    s.lineTo(x,y+rad); s.quadraticCurveTo(x,y,x+rad,y);
+    const g = new THREE.ExtrudeGeometry(s,{depth:h-.02, bevelEnabled:true, bevelThickness:.01, bevelSize:.01, bevelSegments:2, curveSegments:8});
+    g.rotateX(-Math.PI/2); g.translate(0,.01,0); return g;
+  }
+  function leaf(len, wid, material){
+    const m = new THREE.Mesh(new THREE.SphereGeometry(1,14,10), material);
+    m.scale.set(len, .025, wid); return m;
+  }
+  function plate(sc){
+    const prof = [[0,0],[1.3,0],[1.42,.05],[1.55,.11],[1.95,.24],[2.22,.33],[2.26,.36],[2.2,.38],[1.92,.29],[1.5,.16],[1.32,.12],[0,.12]]
+      .map(([x,y])=>new THREE.Vector2(x*sc,y*sc));
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(new THREE.LatheGeometry(prof,80), M.porcelain));
+    [[2.0,.318,M.green],[2.12,.356,M.red]].forEach(([r,y,m])=>{
+      const t = new THREE.Mesh(new THREE.TorusGeometry(r*sc,.014*sc*1.4,6,100), m);
+      t.rotation.x = -Math.PI/2; t.position.y = y*sc; g.add(t);
+    });
+    return g;
+  }
+
+  /* ---------- PIZZA ---------- */
+  function pizzaPart(a0, a1, n){
+    const g = new THREE.Group(), span = a1-a0;
+    g.add(new THREE.Mesh(sector(2.0,a0,a1,.08,.05), M.dough));
+    const sauce = new THREE.Mesh(sector(1.84,a0,a1,.03,.01), M.sauce); sauce.position.y=.11; g.add(sauce);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(1.9,.17,18,Math.max(10,Math.round(span*26)),span), M.crust);
+    rim.rotation.set(-Math.PI/2,0,a0); rim.scale.set(1,1,.8); rim.position.y=.12; g.add(rim);
+    if(span < TAU-.01) [a0,a1].forEach(a=>{
+      const c = new THREE.Mesh(new THREE.SphereGeometry(.17,18,12), M.crust);
+      c.scale.set(1,.8,1); c.position.copy(polar(1.9,a,.12)); g.add(c);
+    });
+    for(let i=0;i<Math.round(span*7);i++){            // charred "leopard" spots on the crust
+      const s = new THREE.Mesh(new THREE.SphereGeometry(R(.03,.06),8,6), M.char);
+      s.scale.set(1,.35,1); s.position.copy(polar(1.9+R(-.07,.07), R(a0+.05,a1-.05), .245)); g.add(s);
+    }
+    const placed = [];
+    const spot = (minD, rMax)=>{
+      for(let t=0;t<50;t++){
+        const r = Math.sqrt(R(.02,1))*rMax, m = .2/Math.max(r,.15);
+        if(span - 2*m <= 0) continue;
+        const p = polar(r, R(a0+m, a1-m), 0);
+        if(placed.every(q=>q.distanceTo(p)>minD)){ placed.push(p); return p; }
+      }
+      return null;
+    };
+    const mozzGeo = bumpify(new THREE.SphereGeometry(.26,18,12),.03,9);
+    for(let i=0;i<Math.round(n*.5);i++){ const p=spot(.42,1.5); if(!p) continue;
+      const m=new THREE.Mesh(mozzGeo,M.mozz), s=R(.8,1.2); m.scale.set(s,.3,s*R(.8,1.1)); m.rotation.y=R(0,TAU); m.position.set(p.x,.16,p.z); g.add(m); }
+    const salGeo = new THREE.CylinderGeometry(.2,.2,.035,26);
+    for(let i=0;i<Math.round(n*.45);i++){ const p=spot(.36,1.5); if(!p) continue;
+      const m=new THREE.Mesh(salGeo,M.salami); m.position.set(p.x,.17,p.z); m.rotation.set(R(-.08,.08),0,R(-.08,.08)); g.add(m); }
+    for(let i=0;i<Math.round(n*.3);i++){ const p=spot(.2,1.55); if(!p) continue;
+      const l=leaf(.2,.1,M.basil); l.position.set(p.x,.21,p.z); l.rotation.y=R(0,TAU); g.add(l); }
+    const oliveGeo = new THREE.TorusGeometry(.07,.038,8,18);
+    for(let i=0;i<Math.round(n*.25);i++){ const p=spot(.18,1.55); if(!p) continue;
+      const o=new THREE.Mesh(oliveGeo,M.olive); o.rotation.x=-Math.PI/2; o.position.set(p.x,.18,p.z); g.add(o); }
+    return g;
+  }
+  function buildPizza(){
+    seed = 11;
+    const g = new THREE.Group(), gap = TAU/8, mid = -Math.PI/2, sA = mid-gap/2, sB = mid+gap/2;
+    g.add(pizzaPart(sB, sA+TAU, 30));
+    const slice = pizzaPart(sA, sB, 6);
+    slice.position.copy(polar(.5, mid, .14)); slice.rotation.x = -.14; g.add(slice);
+    slice.updateMatrix();
+    const strMat = M.mozz;
+    [.55,.95,1.35].forEach((r,i)=>{                    // stretchy cheese strings
+      const a = polar(r, sB, .17), b = polar(r, sB, .17).applyMatrix4(slice.matrix);
+      const c = a.clone().add(b).multiplyScalar(.5); c.y -= .08 + i*.02;
+      const tube = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a,c,b),20,.018,6,false);
+      g.add(new THREE.Mesh(tube,strMat));
+    });
+    g.rotation.y = .5;
+    return g;
+  }
+
+  /* ---------- SPAGHETTI ---------- */
+  function buildSpaghetti(){
+    seed = 5;
+    const g = new THREE.Group();
+    g.add(plate(1));
+    const plateG = g; const food = new THREE.Group(); food.scale.setScalar(1.2); food.position.y = -.025; plateG.add(food);
+    const core = new THREE.Mesh(new THREE.SphereGeometry(1.08,40,20,0,TAU,0,Math.PI/2), M.pastaCore);
+    core.scale.y = .55; core.position.y = .12; food.add(core);
+    for(let s=0;s<52;s++){
+      const pts = []; let a = R(0,TAU), r = R(.15,1.05); const dir = rnd()<.5?1:-1;
+      for(let k=0;k<13;k++){
+        r = Math.min(1.12, Math.max(.08, r + R(-.17,.17)));
+        const h = .15 + .64*Math.max(0, 1-Math.pow(r/1.2,2))*R(.92,1.06);
+        pts.push(polar(r,a,h)); a += dir*R(.45,.8);
+      }
+      food.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),90,.03,5,false), M.pasta));
+    }
+    const sauce = new THREE.Mesh(bumpify(new THREE.SphereGeometry(.72,44,26),.05,6), M.ragu);
+    sauce.scale.set(1,.32,1); sauce.position.set(.04,.76,.04); food.add(sauce);
+    const surf = (x,z)=> .76 + .23*Math.sqrt(Math.max(0, 1-((x-.04)**2+(z-.04)**2)/.52));
+    for(let i=0;i<34;i++){
+      const r = Math.sqrt(rnd())*.62, a = R(0,TAU), x = r*Math.cos(a), z = r*Math.sin(a);
+      const b = new THREE.Mesh(new THREE.SphereGeometry(R(.035,.065),8,6), M.mince); b.position.set(x,surf(x,z)-.01,z); food.add(b);
+    }
+    const ballGeo = bumpify(new THREE.SphereGeometry(.24,32,24),.012,11);
+    [0,TAU/3,2*TAU/3].forEach(a=>{ const p = polar(.4,a+.3,0); const m = new THREE.Mesh(ballGeo,M.meat); m.position.set(p.x,surf(p.x,p.z)+.08,p.z); food.add(m); });
+    for(let i=0;i<30;i++){
+      const r = Math.sqrt(rnd())*.66, a = R(0,TAU), x = r*Math.cos(a), z = r*Math.sin(a);
+      const f = new THREE.Mesh(new THREE.BoxGeometry(R(.04,.08),.012,R(.03,.05)), M.parm);
+      f.position.set(x,surf(x,z)+.01,z); f.rotation.set(R(-.4,.4),R(0,TAU),R(-.4,.4)); food.add(f);
+    }
+    const l1 = leaf(.3,.14,M.basil); l1.position.set(.05,1.03,.05); l1.rotation.set(.15,.6,.1); food.add(l1);
+    const l2 = leaf(.24,.11,M.basil); l2.position.set(.1,1.06,-.05); l2.rotation.set(-.1,-.7,.12); food.add(l2);
+    return plateG;
+  }
+
+  /* ---------- TIRAMISU ---------- */
+  function buildTiramisu(){
+    seed = 3;
+    const g = new THREE.Group();
+    g.add(plate(.75));
+    const w=1.45, d=1.0; let y=.09;
+    [[.2,M.sponge],[.19,M.cream],[.2,M.sponge],[.22,M.cream],[.035,M.cocoa]].forEach(([h,m])=>{
+      const mesh = new THREE.Mesh(roundBox(w,d,h,.05),m); mesh.position.y = y; g.add(mesh); y += h;
+    });
+    const top = y;
+    for(let i=0;i<7;i++){                               // chocolate curls
+      const pts=[]; for(let k=0;k<12;k++){ const t=k/11; pts.push(new V3(Math.cos(t*7)*.045, Math.sin(t*7)*.045, t*.26-.13)); }
+      const c = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,.011,5,false), M.choc);
+      c.position.set(R(-.5,.5), top+.05, R(-.32,.32)); c.rotation.set(R(-.2,.2), R(0,TAU), Math.PI/2+R(-.3,.3)); g.add(c);
+    }
+    const beanGeo = new THREE.SphereGeometry(.07,14,10);
+    [[.42,.18],[.5,.02]].forEach(([x,z],i)=>{ const b=new THREE.Mesh(beanGeo,M.bean); b.scale.set(1.3,.7,1); b.position.set(x,top+.04,z); b.rotation.y=i; g.add(b); });
+    [[0,.12],[1.9,.1],[3.9,.11]].forEach(([a,s])=>{ const l=leaf(s,s*.5,M.mint); l.position.set(-.42+Math.cos(a)*.07,top+.06,-.18+Math.sin(a)*.07); l.rotation.set(.25,a,.1); g.add(l); });
+    for(let i=0;i<45;i++){                              // cocoa dust on the plate
+      const a=R(0,TAU), r=R(.8,.98); const s=new THREE.Mesh(new THREE.CircleGeometry(R(.008,.02),6), M.cocoa);
+      s.rotation.x=-Math.PI/2; s.position.set(Math.cos(a)*r, .092, Math.sin(a)*r); g.add(s);
+    }
+    g.rotation.y = .5;
+    return g;
+  }
+
+  /* ---------- ESPRESSO ---------- */
+  function buildEspresso(){
+    seed = 9;
+    const g = new THREE.Group();
+    const saucer = [[0,0],[.9,0],[1.1,.06],[1.25,.14],[1.27,.16],[1.2,.17],[1.0,.1],[.55,.06],[0,.06]].map(([x,y])=>new THREE.Vector2(x,y));
+    g.add(new THREE.Mesh(new THREE.LatheGeometry(saucer,72), M.porcelain));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.15,.012,6,90), M.green); ring.rotation.x=-Math.PI/2; ring.position.y=.135; g.add(ring);
+    const cupProf = [[0,0],[.42,0],[.48,.04],[.58,.3],[.68,.7],[.72,.92],[.7,.95],[.66,.93],[.62,.72],[.52,.33],[.42,.12],[0,.1]].map(([x,y])=>new THREE.Vector2(x,y));
+    const cup = new THREE.Group(); cup.position.y = .06;
+    cup.add(new THREE.Mesh(new THREE.LatheGeometry(cupProf,72), M.porcelain));
+    const band = new THREE.Mesh(new THREE.TorusGeometry(.695,.012,6,90), M.red); band.rotation.x=-Math.PI/2; band.position.y=.82; cup.add(band);
+    const coffee = new THREE.Mesh(new THREE.CircleGeometry(.632,48), M.crema); coffee.rotation.x=-Math.PI/2; coffee.position.y=.8; cup.add(coffee);
+    const edge = new THREE.Mesh(new THREE.TorusGeometry(.6,.03,8,60), M.coffeeRim); edge.rotation.x=-Math.PI/2; edge.scale.z=.3; edge.position.y=.8; cup.add(edge);
+    const handle = new THREE.Mesh(new THREE.TorusGeometry(.2,.05,12,30,Math.PI*1.2), M.porcelain);
+    handle.position.set(.66,.5,0); handle.rotation.z = -Math.PI*.6; cup.add(handle);
+    g.add(cup);
+    const bis = new THREE.Group();
+    const body = new THREE.Mesh(bumpify(roundBox(.75,.24,.17,.06),.008,18), M.biscotto); bis.add(body);
+    for(let i=0;i<6;i++){ const a=new THREE.Mesh(new THREE.SphereGeometry(.04,10,8),M.almond); a.scale.set(1.4,.5,1); a.position.set(R(-.3,.3),R(.04,.12),.121); a.rotation.z=R(0,TAU); bis.add(a); }
+    bis.position.set(-.15,.1,.88); bis.rotation.set(0,-.35,.06); g.add(bis);
+    const sugar = new THREE.Mesh(roundBox(.16,.16,.16,.02), M.sugar); sugar.position.set(.55,.07,.72); sugar.rotation.y=.5; g.add(sugar);
+    g.rotation.y = -.4;
+    return g;
+  }
+
+  const BUILD = { pizza:buildPizza, spaghetti:buildSpaghetti, tiramisu:buildTiramisu, espresso:buildEspresso };
+  const VIEW = {
+    pizza:     { cam:[0,4.3,7.7], target:[0,.1,0], shadow:5.0 },
+    spaghetti: { cam:[0,3.7,6.3], target:[0,.35,0], shadow:5.2 },
+    tiramisu:  { cam:[0,2.9,4.7], target:[0,.3,0], shadow:3.8 },
+    espresso:  { cam:[0,2.3,4.1], target:[0,.42,0], shadow:3.0 }
+  };
+
+  const shadowTex = (()=>{ const c=document.createElement('canvas'); c.width=c.height=128; const x=c.getContext('2d');
+    const gr=x.createRadialGradient(64,64,4,64,64,64); gr.addColorStop(0,'rgba(40,20,5,.45)'); gr.addColorStop(1,'rgba(40,20,5,0)');
+    x.fillStyle=gr; x.fillRect(0,0,128,128); return new THREE.CanvasTexture(c); })();
+
+  const viewers = [];
+  function createViewer(el){
+    const type = el.dataset.model, cfg = VIEW[type];
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); }
+    catch(e){ el.classList.add('no3d'); return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+    el.prepend(renderer.domElement);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34,1,.1,100);
+    camera.position.set(...cfg.cam); camera.lookAt(...cfg.target);
+    scene.add(new THREE.HemisphereLight(0xfff3dc,0x4a2c18,.62));
+    const key = new THREE.DirectionalLight(0xfff8ee,.78); key.position.set(3,6,4); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xffc27a,.55); rim.position.set(-4,3,-4); scene.add(rim);
+    const shadow = new THREE.Mesh(new THREE.PlaneGeometry(cfg.shadow,cfg.shadow), new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}));
+    shadow.rotation.x = -Math.PI/2; shadow.position.y = -.06; scene.add(shadow);
+    const pivot = new THREE.Group(); scene.add(pivot); pivot.add(BUILD[type]());
+
+    const v = { el, visible:false, drag:false, vel:0, tilt:0, lx:0, ly:0, phase:Math.random()*10 };
+    const cv = renderer.domElement;
+    cv.addEventListener('pointerdown', e=>{ v.drag=true; v.lx=e.clientX; v.ly=e.clientY; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e=>{ if(!v.drag) return;
+      const dx=e.clientX-v.lx, dy=e.clientY-v.ly; v.lx=e.clientX; v.ly=e.clientY;
+      pivot.rotation.y += dx*.012; v.vel = dx*.0025; v.tilt = Math.max(-.35,Math.min(.45,v.tilt+dy*.006)); });
+    const up = ()=>{ v.drag=false; };
+    cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+
+    const resize = ()=>{ const w=el.clientWidth, h=el.clientHeight; if(!w||!h) return;
+      renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); };
+    new ResizeObserver(resize).observe(el); resize();
+    new IntersectionObserver(es=>{ v.visible = es[0].isIntersecting; },{rootMargin:'100px'}).observe(el);
+
+    v.render = (t)=>{
+      if(!v.drag){ pivot.rotation.y += .0045 + v.vel; v.vel *= .95; v.tilt *= .96; }
+      pivot.rotation.x += (v.tilt - pivot.rotation.x)*.15;
+      pivot.position.y = Math.sin(t*.0012+v.phase)*.04;
+      renderer.render(scene,camera);
+    };
+    viewers.push(v);
+  }
+  stages.forEach(createViewer);
+  (function loop(t){ requestAnimationFrame(loop); viewers.forEach(v=>v.visible && v.render(t||0)); })();
+})();
+</script>
+</body>
+</html>
